@@ -1,0 +1,493 @@
+
+
+* {
+  box-sizing: border-box;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+}
+
+
+.header {
+  border-bottom: 1px solid var(--border);
+  padding: 14px 20px;
+  background: linear-gradient(180deg, var(--primary), var(--primary-hover));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--primary-contrast);
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  color: var(--primary-contrast);
+}
+
+.topbar-role {
+  text-transform: capitalize;
+}
+
+.logout-btn {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: transparent;
+  color: var(--primary-contrast);
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: transform var(--transition-fast) ease, background var(--transition-fast) ease,
+    border-color var(--transition-fast) ease;
+}
+
+.logout-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+
+.app-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+
+.sidebar {
+  width: 220px;
+  min-width: 220px;
+  border-right: 1px solid var(--border);
+  padding: 16px;
+  background: var(--surface);
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+}
+
+.sidebar h2 {
+  margin: 0 0 12px 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.project-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.project-item {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  margin-bottom: 4px;
+  text-align: left;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 0.9rem;
+  border-radius: var(--radius-sm);
+  transition: transform var(--transition-fast) ease, border-color var(--transition-fast) ease,
+    background var(--transition-fast) ease;
+}
+
+.project-item:hover {
+  background: var(--bg);
+  border-color: var(--border);
+  transform: translateY(-1px);
+}
+
+.project-item.active {
+  background: var(--subtle);
+  border-color: var(--subtle-border);
+  color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(153, 213, 207, 0.2);
+}
+
+.add-project-btn {
+  margin-top: 12px;
+  padding: 8px 12px;
+  border: none;
+  background: var(--primary);
+  color: var(--primary-contrast);
+  cursor: pointer;
+  font-size: 0.85rem;
+  border-radius: var(--radius-sm);
+  transition: transform var(--transition-fast) ease, background var(--transition-fast) ease;
+}
+
+.add-project-btn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.project-form input {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 8px;
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+  background: var(--surface);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  transition: box-shadow var(--transition-fast) ease, border-color var(--transition-fast) ease;
+}
+
+.project-form input:focus {
+  border-color: var(--subtle-border);
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.15);
+}
+
+
+.main-content {
+  flex: 1;
+  padding: 20px;
+  overflow: auto;
+  background: transparent;
+}
+
+.empty-state {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.board-header {
+  margin-bottom: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.board-header h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--text);
+}
+
+.add-task-btn {
+  padding: 8px 16px;
+  border: none;
+  background: var(--primary);
+  color: var(--primary-contrast);
+  cursor: pointer;
+  font-size: 0.9rem;
+  border-radius: var(--radius-sm);
+  transition: transform var(--transition-fast) ease, background var(--transition-fast) ease;
+}
+
+.add-task-btn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.add-task-form {
+  border: 1px solid var(--border);
+  padding: 16px;
+  background: var(--surface);
+  min-width: 280px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition) ease, transform var(--transition-fast) ease;
+}
+
+.add-task-form label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.add-task-form input,
+.add-task-form textarea,
+.add-task-form select {
+  display: block;
+  width: 100%;
+  padding: 6px 8px;
+  margin-top: 4px;
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+  background: var(--surface);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  transition: box-shadow var(--transition-fast) ease, border-color var(--transition-fast) ease;
+}
+
+.add-task-form:focus-within {
+  box-shadow: var(--shadow-sm), 0 0 0 4px rgba(15, 118, 110, 0.15);
+}
+
+
+.kanban-board {
+  display: flex;
+  gap: 16px;
+  min-height: 400px;
+  flex-wrap: wrap;
+}
+
+.kanban-column {
+  flex: 1 1 260px;
+  min-width: 0;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 12px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast) ease, box-shadow var(--transition) ease;
+}
+
+.kanban-column h3 {
+  margin: 0 0 12px 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.kanban-column:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm), var(--shadow-sm);
+}
+
+.column-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+
+.task-card {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: transform var(--transition-fast) ease, box-shadow var(--transition-fast) ease,
+    border-color var(--transition-fast) ease;
+}
+
+.task-card h4 {
+  margin: 0 0 6px 0;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.task-card p {
+  margin: 0 0 8px 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.priority-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.priority-high .priority-badge {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.priority-medium .priority-badge {
+  background: #fde68a;
+  color: #92400e;
+}
+
+.priority-low .priority-badge {
+  background: #bbf7d0;
+  color: #15803d;
+}
+
+.task-actions {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.task-actions label {
+  display: block;
+  font-size: 0.8rem;
+  margin-bottom: 4px;
+  color: var(--muted);
+}
+
+.task-actions select {
+  width: 100%;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+  background: var(--surface);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+}
+
+.task-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.task-buttons button {
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 0.8rem;
+  border-radius: 999px;
+  transition: transform var(--transition-fast) ease, background var(--transition-fast) ease,
+    border-color var(--transition-fast) ease;
+}
+
+.task-buttons button:hover {
+  background: var(--subtle);
+  transform: translateY(-1px);
+  border-color: var(--subtle-border);
+}
+
+.delete-btn {
+  border-color: var(--danger-bg);
+  color: var(--danger);
+}
+
+.delete-btn:hover {
+  background: #fef2f2 !important;
+}
+
+.task-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--subtle-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.task-card-editing form label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.task-card-editing input,
+.task-card-editing textarea,
+.task-card-editing select {
+  display: block;
+  width: 100%;
+  padding: 6px 8px;
+  margin-top: 4px;
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+  background: var(--surface);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  transition: box-shadow var(--transition-fast) ease, border-color var(--transition-fast) ease;
+}
+
+.task-card-editing:focus-within {
+  box-shadow: var(--shadow-sm), 0 0 0 4px rgba(15, 118, 110, 0.15);
+}
+
+.task-card-editing input:focus,
+.task-card-editing textarea:focus,
+.task-card-editing select:focus {
+  outline: none;
+  border-color: var(--subtle-border);
+  box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.15);
+}
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.form-actions button {
+  padding: 6px 12px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.form-actions button[type="submit"] {
+  background: var(--primary);
+  color: var(--primary-contrast);
+}
+
+.form-actions button[type="submit"]:hover {
+  background: var(--primary-hover);
+}
+
+.form-actions button[type="button"] {
+  background: var(--bg);
+  color: var(--muted);
+}
+
+.form-actions button[type="button"]:hover {
+  background: var(--border);
+}
+
+
+@media (max-width: 768px) {
+  .app-body {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .kanban-board {
+    flex-direction: column;
+  }
+
+  .add-task-form {
+    min-width: 0;
+  }
+}
+
+@keyframes softInUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.kanban-column,
+.task-card {
+  animation: softInUp 220ms ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kanban-column,
+  .task-card {
+    animation: none;
+  }
+}

@@ -1,0 +1,103 @@
+.homePage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.homeHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 18px 22px;
+}
+
+.homeBrand {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.homeHeaderActions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.homeMain {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+}
+
+.homeHero {
+  width: 100%;
+  max-width: 720px;
+  padding: 22px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.homeTitle {
+  margin: 0 0 10px 0;
+  font-size: clamp(1.5rem, 2.2vw, 2.1rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.homeSubtitle {
+  margin: 0 0 18px 0;
+  font-size: 1rem;
+  color: var(--muted);
+  max-width: 70ch;
+}
+
+.homeCtas {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 10px 0 0 0;
+}
+
+.homeBtn {
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: var(--primary);
+  color: var(--primary-contrast);
+  cursor: pointer;
+  transition: background var(--transition-fast) ease, border-color var(--transition-fast) ease;
+}
+
+.homeBtn:hover {
+  background: var(--primary-hover);
+}
+
+.homeBtnGhost {
+  background: rgba(255, 255, 255, 0.7);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.homeBtnGhost:hover {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: var(--subtle-border);
+}
+
+.homeFooter {
+  padding: 18px 22px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 860px) {
+  .homeHero {
+    padding: 20px;
+  }
+}
+
